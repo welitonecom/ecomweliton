@@ -1,0 +1,80 @@
+/* Bloquear seleção APENAS de textos normais */
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+div:not([role="button"]) {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+
+/* Bloquear arrastar APENAS imagens */
+img,
+svg {
+    -webkit-user-drag: none !important;
+    pointer-events: auto !important;
+}
+
+/* PERMITIR seleção e interação em elementos funcionais */
+input,
+textarea,
+[contenteditable="true"],
+button,
+a,
+[role="button"],
+[role="tab"],
+[role="menuitem"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    pointer-events: auto !important;
+}
+
+/* Bloquear impressão */
+@media print {
+    body {
+        display: none !important;
+    }
+
+    body::before {
+        content: 'IMPRESSÃO NÃO AUTORIZADA';
+        display: block;
+        font-size: 48px;
+        text-align: center;
+        padding: 100px;
+        color: red;
+    }
+}
+
+/* Remover highlight de seleção APENAS em textos normais */
+p::selection,
+h1::selection,
+h2::selection,
+h3::selection,
+h4::selection,
+h5::selection,
+h6::selection,
+span::selection,
+div::selection {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+p::-moz-selection,
+h1::-moz-selection,
+h2::-moz-selection,
+h3::-moz-selection,
+h4::-moz-selection,
+h5::-moz-selection,
+h6::-moz-selection,
+span::-moz-selection,
+div::-moz-selection {
+    background: transparent !important;
+    color: inherit !important;
+}

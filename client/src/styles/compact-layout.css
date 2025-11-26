@@ -1,0 +1,253 @@
+/* ===================================
+   LAYOUT COMPACTO - Tudo em uma tela
+   =================================== */
+
+/* Container principal - uso total da altura */
+.compact-dashboard {
+    height: calc(100vh - 4rem);
+    /* Menos header */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Seções com scroll interno se necessário */
+.compact-section {
+    @apply p-3 sm:p-4;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+}
+
+/* KPI Cards compactos */
+.compact-kpi-card {
+    @apply bg-card p-2.5 rounded-lg border border-border transition-shadow hover:shadow-sm;
+}
+
+.compact-kpi-card .kpi-title {
+    @apply text-[10px] sm:text-xs text-muted-foreground font-medium mb-1;
+}
+
+.compact-kpi-card .kpi-value {
+    @apply text-lg sm:text-xl font-bold text-foreground;
+}
+
+.compact-kpi-card .kpi-change {
+    @apply text-[10px] sm:text-xs mt-0.5;
+}
+
+/* Grid responsivo otimizado */
+.compact-grid-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-3;
+}
+
+.compact-grid-3 {
+    @apply grid grid-cols-2 md:grid-cols-3 gap-3;
+}
+
+.compact-grid-4 {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-2.5;
+}
+
+.compact-grid-5 {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5;
+}
+
+/* Cards de conteúdo compactos */
+.compact-card {
+    @apply bg-card rounded-lg border border-border p-3 sm:p-4;
+}
+
+.compact-card-header {
+    @apply flex items-center justify-between mb-3 pb-2 border-b border-border;
+}
+
+.compact-card-title {
+    @apply text-sm sm:text-base font-bold text-foreground;
+}
+
+.compact-card-subtitle {
+    @apply text-xs text-muted-foreground mt-0.5;
+}
+
+/* Tabelas compactas */
+.compact-table-container {
+    @apply overflow-x-auto max-h-[40vh] overflow-y-auto;
+}
+
+.compact-table {
+    @apply w-full text-xs sm:text-sm;
+}
+
+.compact-table thead th {
+    @apply text-left py-2 px-3 font-semibold text-[10px] sm:text-xs uppercase tracking-wider text-muted-foreground bg-background sticky top-0 z-10;
+}
+
+.compact-table tbody td {
+    @apply py-2.5 px-3 border-b border-border;
+}
+
+.compact-table tbody tr:hover {
+    @apply bg-card-alt/20 transition-colors;
+}
+
+/* Botões compactos */
+.compact-btn {
+    @apply px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors;
+}
+
+.compact-btn-primary {
+    @apply compact-btn bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.compact-btn-secondary {
+    @apply compact-btn border border-border hover:bg-card-alt;
+}
+
+/* Inputs compactos */
+.compact-input {
+    @apply w-full px-2.5 py-1.5 text-sm border border-border rounded-lg bg-background text-foreground focus:ring-2 focus:ring-primary focus:border-primary transition-all;
+}
+
+.compact-label {
+    @apply block text-xs sm:text-sm font-medium text-foreground mb-1;
+}
+
+/* Gráficos com altura fixa */
+.compact-chart-container {
+    @apply h-48 sm:h-56 w-full;
+}
+
+.compact-chart-container-sm {
+    @apply h-32 sm:h-40 w-full;
+}
+
+/* Badges e tags compactos */
+.compact-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold;
+}
+
+/* Scrollbar customizada (opcional) */
+.compact-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.compact-scrollbar::-webkit-scrollbar-track {
+    @apply bg-background;
+}
+
+.compact-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full hover:bg-muted-foreground/30;
+}
+
+/* Espaçamentos padrão reduzidos */
+.compact-space-y {
+    @apply space-y-2.5;
+}
+
+.compact-gap {
+    @apply gap-2.5;
+}
+
+/* Header de seção compacto */
+.compact-section-header {
+    @apply mb-3 pb-2 border-b border-border;
+}
+
+.compact-section-title {
+    @apply text-base sm:text-lg font-bold text-foreground;
+}
+
+.compact-section-description {
+    @apply text-xs text-muted-foreground mt-0.5;
+}
+
+/* Flex utilities compactas */
+.compact-flex-between {
+    @apply flex items-center justify-between gap-2;
+}
+
+.compact-flex-start {
+    @apply flex items-start gap-2;
+}
+
+.compact-flex-center {
+    @appl flex items-center gap-2;
+}
+
+/* Divisores visuais */
+.compact-divider {
+    @apply border-t border-border my-2.5;
+}
+
+/* Estado vazio compacto */
+.compact-empty-state {
+    @apply text-center py-8 px-4;
+}
+
+.compact-empty-state .icon {
+    @apply w-12 h-12 mx-auto mb-2 text-muted-foreground;
+}
+
+.compact-empty-state .title {
+    @apply text-sm font-semibold text-foreground mb-1;
+}
+
+.compact-empty-state .description {
+    @apply text-xs text-muted-foreground;
+}
+
+/* Responsividade - ajustes finos */
+@media (max-width: 640px) {
+    .compact-dashboard {
+        height: calc(100vh - 3rem);
+    }
+
+    .compact-section {
+        padding: 0.75rem;
+    }
+
+    .compact-grid-4,
+    .compact-grid-5 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .compact-table-container {
+        max-height: 50vh;
+    }
+}
+
+/* Animações suaves */
+.compact-transition {
+    @apply transition-all duration-200 ease-in-out;
+}
+
+/* Utilidade para linha única com ellipsis */
+.compact-truncate {
+    @apply truncate max-w-full;
+}
+
+/* Grid de métricas 2x2 */
+.compact-metrics-grid {
+    @apply grid grid-cols-2 gap-2;
+}
+
+/* Containers com altura definida */
+.compact-h-screen {
+    height: calc(100vh - 4rem);
+}
+
+.compact-h-half {
+    height: calc(50vh - 2rem);
+}
+
+/* Remove margens extras de primeiro/último elemento */
+.compact-card>*:first-child {
+    margin-top: 0;
+}
+
+.compact-card>*:last-child {
+    margin-bottom: 0;
+}
